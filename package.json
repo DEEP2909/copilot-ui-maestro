@@ -1,0 +1,75 @@
+{
+  "name": "copilot-ui-maestro",
+  "displayName": "UI Maestro — Copilot Chat Participant",
+  "description": "A GitHub Copilot Chat participant that creates, reviews, and upgrades your frontend into a $100k premium SaaS experience.",
+  "version": "1.0.0",
+  "publisher": "ui-maestro",
+  "engines": { "vscode": "^1.95.0" },
+  "categories": ["AI", "Other"],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "chatParticipants": [
+      {
+        "id": "ui-maestro.designer",
+        "fullName": "UI Maestro",
+        "name": "maestro",
+        "description": "Creates, reviews, and elevates your frontend to premium SaaS quality — animated, polished, production-grade.",
+        "isSticky": true,
+        "commands": [
+          {
+            "name": "create",
+            "description": "Generate a premium animated frontend component or page from a description"
+          },
+          {
+            "name": "review",
+            "description": "Deep UI/UX audit — layout, accessibility, motion, visual hierarchy"
+          },
+          {
+            "name": "upgrade",
+            "description": "Rewrite existing frontend to $100k SaaS quality with animations and polish"
+          },
+          {
+            "name": "tokens",
+            "description": "Generate a complete design token system for your project"
+          },
+          {
+            "name": "motion",
+            "description": "Add premium scroll, cursor, hover, and entrance animations"
+          }
+        ]
+      }
+    ],
+    "configuration": {
+      "title": "UI Maestro",
+      "properties": {
+        "uiMaestro.style": {
+          "type": "string",
+          "default": "dark-luxury",
+          "enum": ["dark-luxury", "light-editorial", "brutalist", "glassmorphism", "retro-futurist"],
+          "description": "Default aesthetic style for generated components"
+        },
+        "uiMaestro.framework": {
+          "type": "string",
+          "default": "react-tailwind",
+          "enum": ["react-tailwind", "react-css", "html-css", "vue", "svelte"],
+          "description": "Default framework for code generation"
+        },
+        "uiMaestro.verboseReview": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include line-by-line annotations in review output"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.95.0",
+    "typescript": "^5.3.3"
+  }
+}
